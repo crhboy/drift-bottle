@@ -1,0 +1,65 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>扔瓶子 - 🌊 漂流瓶</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="nav-bar">
+      <a href="/" class="nav-logo">🌊 漂流瓶</a>
+      <div class="nav-links">
+        <a href="/throw" class="nav-btn active">扔瓶</a>
+        <a href="/pick" class="nav-btn">捞瓶</a>
+        <a href="/my" class="nav-btn">我的</a>
+      </div>
+    </nav>
+    <main class="main-content">
+      <section class="form-section">
+        <h2>✍️ 写一封信，装进瓶子</h2>
+        <p class="form-hint">匿名写下你的心事、秘密，或任何想说的话</p>
+        <form id="throwForm" class="bottle-form">
+          <div class="form-group">
+            <textarea id="content" name="content" rows="6" maxlength="500" placeholder="写点什么吧… 500 字以内"></textarea>
+            <span class="char-count"><span id="charCount">0</span>/500</span>
+          </div>
+          <div class="form-group form-row">
+            <div class="form-item">
+              <label for="mood">心情</label>
+              <select id="mood" name="mood">
+                <option value="">选一个心情</option>
+                <option value="开心">😊 开心</option>
+                <option value="难过">😢 难过</option>
+                <option value="迷茫">🌫️ 迷茫</option>
+                <option value="期待">✨ 期待</option>
+                <option value="平静">🌊 平静</option>
+              </select>
+            </div>
+            <div class="form-item">
+              <label for="tags">标签</label>
+              <select id="tags" name="tags">
+                <option value="">选一个标签</option>
+                <option value="心事">💭 心事</option>
+                <option value="秘密">🤫 秘密</option>
+                <option value="提问">❓ 提问</option>
+                <option value="许愿">🌟 许愿</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-block">🌊 扔进大海</button>
+        </form>
+        <div id="throwResult" class="result-card" style="display:none">
+          <div class="result-icon">🌊</div>
+          <h3>瓶子已漂向大海</h3>
+          <p id="bottleIdDisplay"></p>
+          <a href="/pick" class="btn btn-secondary">捞一个瓶子看看</a>
+          <a href="/throw" class="btn-link">再扔一个</a>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

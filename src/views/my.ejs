@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>我的瓶子 - 🌊 漂流瓶</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="nav-bar">
+      <a href="/" class="nav-logo">🌊 漂流瓶</a>
+      <div class="nav-links">
+        <a href="/throw" class="nav-btn">扔瓶</a>
+        <a href="/pick" class="nav-btn">捞瓶</a>
+        <a href="/my" class="nav-btn active">我的</a>
+      </div>
+    </nav>
+    <main class="main-content">
+      <section class="my-section">
+        <h2>📦 海里的瓶子们</h2>
+        <% if (bottles.length === 0) { %>
+          <div class="empty-state">
+            <div class="empty-icon">🏺</div>
+            <p>海里还没有瓶子，去扔一个吧！</p>
+            <a href="/throw" class="btn btn-primary">扔第一个瓶子</a>
+          </div>
+        <% } else { %>
+          <div class="bottle-list">
+            <% bottles.forEach(function(b) { %>
+              <a href="/bottle/<%= b.id %>" class="bottle-list-item">
+                <div class="bli-header">
+                  <span class="bli-tag"><%= b.tags || '漂流瓶' %></span>
+                  <span class="bli-mood"><%= b.mood ? '😊' + b.mood : '' %></span>
+                  <span class="bli-time"><%= new Date(b.created_at).toLocaleDateString('zh-CN') %></span>
+                </div>
+                <div class="bli-content"><%= b.content.substring(0, 80) %><%= b.content.length > 80 ? '…' : '' %></div>
+                <div class="bli-footer">
+                  <span>漂流 <%= b.drift_count %> 次</span>
+                  <span><%= b.reply_count %> 条回复</span>
+                </div>
+              </a>
+            <% }); %>
+          </div>
+        <% } %>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

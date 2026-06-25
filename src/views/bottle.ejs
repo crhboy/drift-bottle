@@ -1,0 +1,69 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>瓶子详情 - 🌊 漂流瓶</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="nav-bar">
+      <a href="/" class="nav-logo">🌊 漂流瓶</a>
+      <div class="nav-links">
+        <a href="/throw" class="nav-btn">扔瓶</a>
+        <a href="/pick" class="nav-btn">捞瓶</a>
+        <a href="/my" class="nav-btn">我的</a>
+      </div>
+    </nav>
+    <main class="main-content">
+      <section class="detail-section">
+        <a href="/my" class="back-link">← 返回</a>
+
+        <div class="bottle-card detail-card">
+          <div class="bottle-card-header">
+            <span class="bottle-tag"><%= bottle.tags || '漂流瓶' %></span>
+            <span class="bottle-mood"><%= bottle.mood || '' %></span>
+          </div>
+          <div class="bottle-card-content"><%= bottle.content %></div>
+          <div class="bottle-card-footer">
+            <span>漂流 <strong><%= bottle.drift_count %></strong> 次</span>
+            <span><strong><%= bottle.reply_count %></strong> 条回复</span>
+            <span>发布于 <%= new Date(bottle.created_at).toLocaleString('zh-CN') %></span>
+          </div>
+        </div>
+
+        <% if (logs.length > 0) { %>
+          <div class="log-section">
+            <h3>🌊 漂流日志</h3>
+            <div class="log-list">
+              <% logs.forEach(function(log) { %>
+                <div class="log-item">
+                  <span class="log-icon">🗓️</span>
+                  <span class="log-time"><%= new Date(log.picked_at).toLocaleString('zh-CN') %></span>
+                  <span class="log-action"><%= log.relayed ? '放回大海' : '被保留' %></span>
+                </div>
+              <% }); %>
+            </div>
+          </div>
+        <% } %>
+
+        <% if (replies.length > 0) { %>
+          <div class="reply-section-block">
+            <h3>💬 收到的回复</h3>
+            <div class="reply-list">
+              <% replies.forEach(function(r) { %>
+                <div class="reply-item">
+                  <div class="reply-content"><%= r.content %></div>
+                  <div class="reply-time"><%= new Date(r.created_at).toLocaleString('zh-CN') %></div>
+                </div>
+              <% }); %>
+            </div>
+          </div>
+        <% } %>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

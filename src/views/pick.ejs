@@ -1,0 +1,59 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>捞瓶子 - 🌊 漂流瓶</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="nav-bar">
+      <a href="/" class="nav-logo">🌊 漂流瓶</a>
+      <div class="nav-links">
+        <a href="/throw" class="nav-btn">扔瓶</a>
+        <a href="/pick" class="nav-btn active">捞瓶</a>
+        <a href="/my" class="nav-btn">我的</a>
+      </div>
+    </nav>
+    <main class="main-content">
+      <section class="pick-section" id="pickSection">
+        <div class="pick-scene" id="pickScene">
+          <div class="ocean">
+            <div class="wave wave1"></div>
+            <div class="wave wave2"></div>
+            <div class="wave wave3"></div>
+          </div>
+          <div class="bottle-graphic" id="bottleGraphic">🏺</div>
+          <p class="pick-hint" id="pickHint">点击按钮，捞起一只漂流瓶</p>
+          <button class="btn btn-primary" id="pickBtn">🔮 捞瓶子</button>
+        </div>
+
+        <div class="bottle-card" id="bottleCard" style="display:none">
+          <div class="bottle-card-header">
+            <span class="bottle-tag" id="cardTag"></span>
+            <span class="bottle-mood" id="cardMood"></span>
+          </div>
+          <div class="bottle-card-content" id="cardContent"></div>
+          <div class="bottle-card-footer">
+            <span>漂流 <strong id="cardDrift">0</strong> 次</span>
+            <span><strong id="cardReplies">0</strong> 条回复</span>
+          </div>
+          <div class="bottle-card-actions">
+            <button class="btn btn-secondary" id="relayBtn">🌊 放回大海</button>
+            <a href="#reply" class="btn btn-outline" id="replyBtn">💬 回复</a>
+          </div>
+          <div class="reply-section" id="replySection" style="display:none">
+            <textarea id="replyContent" rows="3" placeholder="写下你想说的话…"></textarea>
+            <button class="btn btn-primary btn-block" id="sendReplyBtn">发送回复</button>
+          </div>
+          <a href="/pick" class="btn-link">再捞一个</a>
+        </div>
+
+        <div id="pickError" class="error-msg" style="display:none"></div>
+      </section>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>

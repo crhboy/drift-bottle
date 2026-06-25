@@ -1,0 +1,25 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>漂流瓶 - <%- title || '匿名心事漂流' %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="app">
+    <nav class="nav-bar">
+      <a href="/" class="nav-logo">🌊 漂流瓶</a>
+      <div class="nav-links">
+        <a href="/throw" class="nav-btn">扔瓶</a>
+        <a href="/pick" class="nav-btn">捞瓶</a>
+        <a href="/my" class="nav-btn">我的</a>
+      </div>
+    </nav>
+    <main class="main-content">
+      <%- body %>
+    </main>
+  </div>
+  <script src="/app.js"></script>
+</body>
+</html>
