@@ -1,0 +1,404 @@
+﻿<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
+<title>🌊 漂流瓶</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;background:linear-gradient(180deg,#0c1a2b 0%,#1a3a5c 40%,#2d6a9f 100%);color:#e8f0f8;min-height:100vh;line-height:1.6}
+.app{max-width:480px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+.nav{display:flex;padding:8px 12px;background:rgba(12,26,43,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08);position:sticky;top:0;z-index:100;gap:4px;justify-content:center}
+.nav a{padding:6px 14px;border-radius:20px;font-size:.85rem;color:rgba(255,255,255,.5);text-decoration:none;transition:.2s}
+.nav a.active{background:rgba(127,200,255,.15);color:#7fc8ff}
+.main{flex:1;padding:16px}.page{display:none}.page.active{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 28px;border-radius:24px;font-size:.95rem;font-weight:600;text-decoration:none;cursor:pointer;border:none;transition:.25s;gap:6px}
+.btn-primary{background:linear-gradient(135deg,#4a9eff,#2d7dd2);color:#fff;box-shadow:0 4px 15px rgba(74,158,255,.3)}
+.btn-primary:active{transform:scale(.97)}
+.btn-secondary{background:rgba(255,255,255,.1);color:#e8f0f8;border:1px solid rgba(255,255,255,.15)}
+.btn-outline{background:0 0;color:#7fc8ff;border:1px solid rgba(127,200,255,.4)}
+.btn-block{width:100%}.btn-sm{padding:8px 18px;font-size:.85rem}.btn:disabled{opacity:.5;pointer-events:none}
+.hero{text-align:center;padding:50px 16px}
+.hero-icon{font-size:5rem;margin-bottom:12px;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.hero h1{font-size:2rem;font-weight:800;margin-bottom:8px;background:linear-gradient(135deg,#7fc8ff,#4a9eff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:rgba(255,255,255,.5);font-size:.9rem;line-height:1.8;margin-bottom:28px}
+.hero-actions{display:flex;flex-direction:column;gap:12px;align-items:center}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-size:.85rem;color:rgba(255,255,255,.6);margin-bottom:6px}
+.form-group textarea,.form-group select{width:100%;padding:14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#e8f0f8;font-size:.95rem;font-family:inherit;outline:0;transition:border-color .2s}
+.form-group textarea:focus,.form-group select:focus{border-color:#4a9eff}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-group select{appearance:none;-webkit-appearance:none}
+.form-group select option{background:#1a3a5c;color:#e8f0f8}
+.form-row{display:flex;gap:12px}.form-row .form-group{flex:1}
+.char-count{text-align:right;font-size:.8rem;color:rgba(255,255,255,.35);margin-top:-8px;margin-bottom:14px}
+.page-title{font-size:1.2rem;margin-bottom:16px;text-align:center}
+.msg{text-align:center;padding:12px 16px;border-radius:12px;margin-bottom:12px;font-size:.9rem;display:none}
+.msg-error{background:rgba(255,107,107,.12);color:#ff6b6b;border:1px solid rgba(255,107,107,.2);display:block}
+.msg-success{background:rgba(74,220,120,.12);color:#4adc78;border:1px solid rgba(74,220,120,.2);display:block}
+.pick-scene{text-align:center;padding:40px 16px}
+.bottle-icon{font-size:5rem;margin-bottom:16px;animation:float 3s ease-in-out infinite}
+.pick-hint{color:rgba(255,255,255,.5);margin-bottom:20px}
+.card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:20px;margin-bottom:16px}
+.card-header{display:flex;gap:8px;margin-bottom:12px}
+.card-tag{display:inline-block;padding:3px 10px;border-radius:12px;font-size:.8rem;background:rgba(127,200,255,.12);color:#7fc8ff}
+.card-body{font-size:1rem;line-height:1.8;margin-bottom:16px;white-space:pre-wrap;word-break:break-word}
+.card-footer{display:flex;gap:16px;font-size:.8rem;color:rgba(255,255,255,.4);border-top:1px solid rgba(255,255,255,.08);padding-top:12px}
+.card-actions{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+.reply-box{display:none;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08)}
+.reply-box.show{display:block}
+.reply-box textarea{width:100%;padding:12px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);color:#e8f0f8;font-size:.9rem;font-family:inherit;resize:vertical;outline:0;margin-bottom:10px}
+.reply-box textarea:focus{border-color:#4a9eff}
+.list{display:flex;flex-direction:column;gap:10px}
+.list-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;cursor:pointer;transition:.2s}
+.list-item:active{background:rgba(255,255,255,.08)}
+.list-item-header{display:flex;gap:8px;align-items:center;margin-bottom:6px;font-size:.8rem}
+.list-item-tag{padding:2px 8px;border-radius:10px;background:rgba(127,200,255,.12);color:#7fc8ff}
+.list-item-time{margin-left:auto;color:rgba(255,255,255,.3)}
+.list-item-text{font-size:.9rem;line-height:1.5;margin-bottom:6px;opacity:.85;word-break:break-word}
+.list-item-footer{display:flex;gap:12px;font-size:.75rem;color:rgba(255,255,255,.35)}
+.sub-title{font-size:1rem;margin-bottom:12px;color:rgba(255,255,255,.6);margin-top:20px}
+.log-item,.reply-item{background:rgba(255,255,255,.04);border-radius:10px;padding:10px 14px;font-size:.85rem;margin-bottom:8px}
+.reply-item{display:flex;flex-direction:column;gap:4px}
+.reply-text{line-height:1.5}
+.reply-meta{color:rgba(255,255,255,.4);font-size:.75rem}
+.empty{text-align:center;padding:60px 20px}
+.empty-icon{font-size:4rem;margin-bottom:16px}
+.empty p{color:rgba(255,255,255,.5);margin-bottom:20px}
+.success-card{text-align:center;padding:30px 20px}
+.success-card .success-icon{font-size:4rem;margin-bottom:12px}
+.success-card h3{font-size:1.2rem;margin-bottom:8px}
+.success-card p{color:rgba(255,255,255,.5);font-size:.85rem;margin-bottom:16px;word-break:break-all}
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.8);color:#fff;padding:10px 20px;border-radius:20px;font-size:.85rem;z-index:999;display:none;max-width:80%;text-align:center}
+.link{color:#7fc8ff;text-decoration:none;cursor:pointer}
+.link:hover{text-decoration:underline}
+.mt12{margin-top:12px}.mb12{margin-bottom:12px}
+</style>
+</head>
+<body>
+<div class="app">
+<div class="nav">
+<a href="#home" data-page="home" class="active">🏠 首页</a>
+<a href="#throw" data-page="throw">✍️ 扔瓶</a>
+<a href="#pick" data-page="pick">🔮 捞瓶</a>
+<a href="#list" data-page="list">📦 瓶子</a>
+</div>
+<div class="main">
+
+<!-- 首页 -->
+<div id="page-home" class="page active">
+<div class="hero">
+<div class="hero-icon">🏺</div>
+<h1>把心事装进瓶子</h1>
+<p>扔进大海，漂向未知的远方<br>这里没有身份，只有故事</p>
+<div class="hero-actions">
+<button class="btn btn-primary btn-block" onclick="navigate('throw')">✍️ 扔一个瓶子</button>
+<button class="btn btn-secondary btn-block" onclick="navigate('pick')">🔮 捞一个瓶子</button>
+</div>
+</div>
+</div>
+
+<!-- 扔瓶子 -->
+<div id="page-throw" class="page">
+<h2 class="page-title">✍️ 写一封信，装进瓶子</h2>
+<div class="form-group">
+<textarea id="throwContent" rows="5" maxlength="500" placeholder="写点什么吧… 500字以内" oninput="document.getElementById('throwCount').textContent=this.value.length"></textarea>
+<div class="char-count"><span id="throwCount">0</span>/500</div>
+</div>
+<div class="form-row">
+<div class="form-group">
+<label>心情</label>
+<select id="throwMood"><option value="">选一个心情</option>
+<option value="开心">😊 开心</option><option value="难过">😢 难过</option>
+<option value="迷茫">🌫️ 迷茫</option><option value="期待">✨ 期待</option>
+<option value="平静">🌊 平静</option></select>
+</div>
+<div class="form-group">
+<label>标签</label>
+<select id="throwTag"><option value="">选一个标签</option>
+<option value="心事">💭 心事</option><option value="秘密">🤫 秘密</option>
+<option value="提问">❓ 提问</option><option value="许愿">🌟 许愿</option></select>
+</div>
+</div>
+<button class="btn btn-primary btn-block" onclick="throwBottle()">🌊 扔进大海</button>
+<div id="throwMsg" class="msg"></div>
+<div id="throwSuccess" class="success-card" style="display:none">
+<div class="success-icon">🌊</div>
+<h3>瓶子已漂向大海</h3>
+<p>它会在海上漂流，等待有缘人捞起</p>
+<button class="btn btn-secondary btn-sm mt12" onclick="navigate('pick')">捞一个瓶子看看</button>
+<button class="link mt12" onclick="resetThrow()">再扔一个</button>
+</div>
+</div>
+
+<!-- 捞瓶子 -->
+<div id="page-pick" class="page">
+<div id="pickScene" class="pick-scene">
+<div class="bottle-icon">🏺</div>
+<p class="pick-hint">点击按钮，捞起一只漂流瓶</p>
+<button class="btn btn-primary" onclick="pickBottle()">🔮 捞瓶子</button>
+</div>
+<div id="pickMsg" class="msg"></div>
+<div id="bottleCard" class="card" style="display:none">
+<div class="card-header">
+<span id="cardTag" class="card-tag">漂流瓶</span>
+</div>
+<div id="cardContent" class="card-body"></div>
+<div class="card-footer">
+<span>漂流 <strong id="cardDrift">0</strong> 次</span>
+<span><strong id="cardReplies">0</strong> 条回复</span>
+</div>
+<div class="card-actions">
+<button class="btn btn-secondary btn-sm" onclick="relayBottle()">🌊 放回大海</button>
+<button class="btn btn-outline btn-sm" onclick="toggleReplyBox()">💬 回复</button>
+</div>
+<div id="replyBox" class="reply-box">
+<textarea id="replyContent" rows="3" placeholder="写下你想说的话…"></textarea>
+<button class="btn btn-primary btn-block btn-sm" onclick="sendReply()">发送回复</button>
+<div id="replyMsg" class="msg"></div>
+</div>
+</div>
+</div>
+
+<!-- 瓶子列表 -->
+<div id="page-list" class="page">
+<h2 class="page-title">📦 海里的瓶子</h2>
+<div id="listMsg" class="msg"></div>
+<div id="bottleList" class="list"></div>
+<div id="listEmpty" class="empty"><div class="empty-icon">🏺</div><p>海里还没有瓶子</p><button class="btn btn-primary btn-sm" onclick="navigate('throw')">扔第一个瓶子</button></div>
+<div id="detailView" style="display:none">
+<div class="link mb12" onclick="backToList()">← 返回列表</div>
+<div id="detailCard" class="card detail-card"></div>
+<div id="detailReplies"></div>
+</div>
+</div>
+
+</div>
+</div>
+<div id="toast" class="toast"></div>
+
+<script>
+(function(){
+const API = window.location.origin;
+let currentBottleId = null;
+
+// === Navigation ===
+function navigate(page){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById('page-'+page).classList.add('active');
+document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.page===page));
+window.location.hash = '#'+page;
+}
+window.navigate = navigate;
+
+// 初始hash
+if(window.location.hash){
+var p=window.location.hash.slice(1);
+if(document.getElementById('page-'+p)) navigate(p);
+}
+
+// === Toast ===
+function toast(msg){
+var t=document.getElementById('toast');
+t.textContent=msg;t.style.display='block';
+clearTimeout(t._t);t._t=setTimeout(function(){t.style.display='none'},2000);
+}
+window.toast = toast;
+
+// === Throw ===
+window.throwBottle = async function(){
+var c=document.getElementById('throwContent').value.trim();
+if(!c){toast('写点内容再扔吧');return}
+if(c.length>500){toast('内容不能超过500字');return}
+var m=document.getElementById('throwMood').value;
+var t=document.getElementById('throwTag').value;
+var btn=event.target;btn.disabled=true;btn.textContent='扔瓶中…';
+try{
+var r=await fetch(API+'/api/bottles',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:c,mood:m,tags:t})});
+var d=await r.json();
+if(d.ok){
+document.querySelector('#page-throw .form-group').style.display='none';
+document.querySelector('#page-throw .form-row').style.display='none';
+document.querySelector('#page-throw .btn-block').style.display='none';
+document.getElementById('throwSuccess').style.display='block';
+toast('🎉 瓶子已扔进大海！');
+}else{
+var msg=document.getElementById('throwMsg');
+msg.textContent=d.msg||'扔瓶失败';msg.className='msg msg-error';
+}
+}catch(e){toast('网络错误，请稍后再试')}
+btn.disabled=false;btn.textContent='🌊 扔进大海';
+};
+
+window.resetThrow = function(){
+document.getElementById('throwContent').value='';
+document.getElementById('throwCount').textContent='0';
+document.getElementById('throwSuccess').style.display='none';
+document.querySelector('#page-throw .form-group').style.display='block';
+document.querySelector('#page-throw .form-row').style.display='flex';
+document.querySelector('#page-throw .btn-block').style.display='inline-flex';
+document.getElementById('throwMsg').className='msg';
+};
+
+// === Pick ===
+window.pickBottle = async function(){
+var btn=document.querySelector('#pickScene .btn');
+btn.disabled=true;btn.textContent='捞瓶中…';
+document.getElementById('pickMsg').className='msg';
+document.getElementById('bottleCard').style.display='none';
+try{
+var excl=currentBottleId?'?exclude='+currentBottleId:'';
+var r=await fetch(API+'/api/bottles/random'+excl);
+var d=await r.json();
+if(d.ok){
+showBottle(d.data);
+toast('🔮 捞到一个瓶子！');
+}else{
+document.getElementById('pickMsg').textContent=d.msg||'海里没有瓶子了';
+document.getElementById('pickMsg').className='msg msg-error';
+}
+}catch(e){toast('网络错误')}
+btn.disabled=false;btn.textContent='🔮 捞瓶子';
+};
+
+function showBottle(b){
+currentBottleId=b.id;
+document.getElementById('pickScene').style.display='none';
+document.getElementById('bottleCard').style.display='block';
+document.getElementById('cardContent').textContent=b.content;
+document.getElementById('cardTag').textContent=b.tags||'漂流瓶';
+document.getElementById('cardDrift').textContent=b.drift_count;
+document.getElementById('cardReplies').textContent=b.reply_count;
+document.getElementById('replyBox').classList.remove('show');
+document.getElementById('replyContent').value='';
+document.getElementById('replyMsg').className='msg';
+}
+
+// === Relay ===
+window.relayBottle = async function(){
+if(!currentBottleId)return;
+try{
+await fetch(API+'/api/bottles/'+currentBottleId+'/relay',{method:'POST'});
+toast('🌊 瓶子已放回大海');
+document.getElementById('bottleCard').style.display='none';
+document.getElementById('pickScene').style.display='block';
+document.querySelector('#pickScene .btn').disabled=false;
+document.querySelector('#pickScene .btn').textContent='🔮 捞瓶子';
+}catch(e){toast('操作失败')}
+};
+
+// === Reply ===
+window.toggleReplyBox = function(){
+document.getElementById('replyBox').classList.toggle('show');
+};
+
+window.sendReply = async function(){
+var c=document.getElementById('replyContent').value.trim();
+if(!c){toast('回复内容不能为空');return}
+var btn=document.querySelector('#replyBox .btn');btn.disabled=true;btn.textContent='发送中…';
+try{
+var r=await fetch(API+'/api/bottles/'+currentBottleId+'/reply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({content:c})});
+var d=await r.json();
+if(d.ok){
+toast('💬 回复已发送');
+document.getElementById('replyBox').classList.remove('show');
+document.getElementById('replyContent').value='';
+// 刷新瓶子
+pickBottle();
+}else{
+document.getElementById('replyMsg').textContent=d.msg||'回复失败';
+document.getElementById('replyMsg').className='msg msg-error';
+}
+}catch(e){toast('网络错误')}
+btn.disabled=false;btn.textContent='发送回复';
+};
+
+// === List ===
+window.loadBottles = async function(){
+try{
+var r=await fetch(API+'/api/bottles');
+var d=await r.json();
+if(d.ok&&d.data.length>0){
+document.getElementById('bottleList').innerHTML='';
+d.data.forEach(function(b){
+var item=document.createElement('div');
+item.className='list-item';
+item.innerHTML='<div class="list-item-header"><span class="list-item-tag">'+(b.tags||'漂流瓶')+'</span><span class="list-item-time">'+formatDate(b.created_at)+'</span></div><div class="list-item-text">'+escapeHtml(b.content.substring(0,80))+(b.content.length>80?'…':'')+'</div><div class="list-item-footer"><span>漂流 '+b.drift_count+' 次</span><span>'+b.reply_count+' 条回复</span></div>';
+item.onclick=function(){showDetail(b.id)};
+document.getElementById('bottleList').appendChild(item);
+});
+document.getElementById('bottleList').style.display='block';
+document.getElementById('listEmpty').style.display='none';
+}else{
+document.getElementById('bottleList').style.display='none';
+document.getElementById('listEmpty').style.display='block';
+}
+}catch(e){
+document.getElementById('listMsg').textContent='加载失败';
+document.getElementById('listMsg').className='msg msg-error';
+}
+};
+
+window.showDetail = async function(id){
+try{
+var r=await fetch(API+'/api/bottles/'+id);
+var d=await r.json();
+if(d.ok){
+var b=d.data.bottle;
+var replies=d.data.replies||[];
+document.getElementById('bottleList').style.display='none';
+document.getElementById('listEmpty').style.display='none';
+document.getElementById('detailView').style.display='block';
+document.getElementById('detailCard').innerHTML='<div class="card-header"><span class="card-tag">'+(b.tags||'漂流瓶')+'</span></div><div class="card-body">'+escapeHtml(b.content)+'</div><div class="card-footer"><span>漂流 <strong>'+b.drift_count+'</strong> 次</span><span><strong>'+b.reply_count+'</strong> 条回复</span><span>'+formatDate(b.created_at)+'</span></div>';
+var rh='';
+if(replies.length>0){
+rh+='<div class="sub-title">💬 回复 ('+replies.length+')</div>';
+replies.forEach(function(rp){
+rh+='<div class="reply-item"><div class="reply-text">'+escapeHtml(rp.content)+'</div><div class="reply-meta">'+formatDate(rp.created_at)+'</div></div>';
+});
+}
+document.getElementById('detailReplies').innerHTML=rh||'<div style="color:rgba(255,255,255,.4);font-size:.85rem;margin-top:12px">暂无回复</div>';
+}
+}catch(e){toast('加载失败')}
+};
+
+window.backToList = function(){
+document.getElementById('detailView').style.display='none';
+document.getElementById('bottleList').style.display='block';
+loadBottles();
+};
+
+// === Helpers ===
+function formatDate(s){
+if(!s)return'';
+var d=new Date(s);
+return d.getMonth()+1+'月'+d.getDate()+'日';
+}
+function escapeHtml(s){
+var d=document.createElement('div');d.appendChild(document.createTextNode(s));return d.innerHTML;
+}
+
+// === Auto load list ===
+var _origNav=navigate;
+navigate=function(p){
+_origNav(p);
+if(p==='list')loadBottles();
+if(p==='pick'){
+document.getElementById('bottleCard').style.display='none';
+document.getElementById('pickScene').style.display='block';
+}
+window.location.hash='#'+p;
+};
+window.navigate=navigate;
+
+// 监听hash变化
+window.addEventListener('hashchange',function(){
+var p=window.location.hash.slice(1);
+if(document.getElementById('page-'+p)) navigate(p);
+});
+})();
+</script>
+</body>
+</html>
